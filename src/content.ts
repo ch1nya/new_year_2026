@@ -51,9 +51,12 @@ export const quiz = [
   { id: "feast", question: "What made up our legendary, very authentic feast?", options: ["KFC chicken, watermelon and Kool-Aid", "Burgers, fries and milkshakes", "Ramen, buuzy and cookies"], answer: "KFC chicken, watermelon and Kool-Aid" },
   { id: "its-fine", question: "What did Big Rugga say when work overwhelmed him?", options: ["IT'S FINE OK", "I'LL FIX IT TOMORROW", "NO MORE QUESTS"], answer: "IT'S FINE OK" },
   { id: "park-polaroids", question: "Where did we take those beautiful Polaroids?", options: ["In a park", "At the metro station", "By the ramen shop"], answer: "In a park" },
-  { id: "city-walk", question: "Which city did we walk around together?", options: ["Saint Petersburg", "Seattle", "New York"], answer: "Saint Petersburg" },
   { id: "cozy-evening", question: "What did a cozy evening at home often look like?", options: ["Lying together in bed", "Racing through a dungeon", "Watching a cooking show"], answer: "Lying together in bed" },
   { id: "inside-jokes", question: "What kind of jokes did we make together?", options: ["Provocative and ridiculous ones", "Only clever riddles", "Strictly no jokes"], answer: "Provocative and ridiculous ones" },
+  { id: "first-met", question: "Where did Big Rugga and Lilt first meet?", options: ["On InterPals", "At the Komendantsky Prospekt station", "At a ramen shop"], answer: "On InterPals" },
+  { id: "long-distance", question: "Which places were part of our long-distance beginning?", options: ["Big Rugga in China, Lilt in Japan, then her visit to St. Petersburg", "Big Rugga in Japan, Lilt in China, then his visit to Tokyo", "Both of us already lived in Saint Petersburg"], answer: "Big Rugga in China, Lilt in Japan, then her visit to St. Petersburg" },
+  { id: "nickname", question: "What does Big Rugga call Lilt?", options: ["Little Pocket Goblin", "Captain Cookie", "Queen of Kool-Aid"], answer: "Little Pocket Goblin" },
+  { id: "lilt-tastes", question: "Which tiny facts about Lilt are true?", options: ["She loves Baikal soda from Chernogolovka and hates crustaceans and microbes", "She loves black coffee and collects seashells", "She loves spicy ramen and is afraid of balloons"], answer: "She loves Baikal soda from Chernogolovka and hates crustaceans and microbes" },
 ] as const;
 
 export const finalLetter = `Lilt,
