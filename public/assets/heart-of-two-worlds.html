@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Часы для Lily</title>
-<meta name="claude:search" content="A 3D fantasy pocket watch on a chain. Click to open the lid and see a working dial and a portrait of Lily. A quest reward with a legendary orange glow.">
+<title>Timeless Love · The Watch Between Two Worlds</title>
+<meta name="claude:search" content="Timeless Love, a legendary pocket watch between two worlds. Rotate it, open its lid, and discover its working dial and keepsake portrait.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,800;1,500&display=swap" rel="stylesheet">
 <style>
@@ -19,7 +19,7 @@ body.embed-mode{background:transparent}body.embed-mode .t,body.embed-mode .b{dis
 </style></head><body>
 <div id="a"></div>
 <div id="s"></div>
-<div class="t"><h1>Keeper of Moments</h1><p>Legendary item. Bound to the heart.</p><p><em>“All my time is where you are.”</em></p></div>
+<div class="t"><h1>Timeless Love</h1><p>The Watch Between Two Worlds · legendary and soulbound.</p><p><em>“All my time is where you are.”</em></p></div>
 <div class="b"><button id="o">Open the watch</button></div>
 <script>/**
  * @license
@@ -149,8 +149,9 @@ pivot.rotation.set(rx,ry+(still||down?0:Math.sin(ms/1400)*.16*(1-k*.7)),0);
 aura+=((hover||down&&down.hit?1:0)-aura)*.045;const beat=still?1:1+Math.sin(ms/600)*.03;
 halos.forEach((h,i)=>{h.position.set(w.position.x-i*R*2*k,0,-.8);h.scale.setScalar(7.5*beat);h.material.opacity=0});
 oLight.intensity=aura*2.2;
-const ctr=new T.Vector3(w.position.x*(1-k),0,0).project(cam),bx=el.getBoundingClientRect(),cx=bx.left+(ctr.x+1)/2*bx.width,cy=bx.top+(1-ctr.y)/2*bx.height,gx=Math.max(1,Math.min(cx,innerWidth-cx)),gy=Math.max(1,Math.min(cy,innerHeight-cy,gx*1.25)),au=document.getElementById('a');
+const ctr=new T.Vector3(w.position.x*(1-k),0,0).project(cam),bx=el.getBoundingClientRect(),cx=bx.left+(ctr.x+1)/2*bx.width,cy=bx.top+(1-ctr.y)/2*bx.height,au=document.getElementById('a');
 const mx=(a,b)=>Math.round(a+(b-a)*k),col=al=>'rgba(255,'+mx(128,20)+','+mx(0,60)+','+al+')';
+const radius=Math.min(155,Math.max(108,el.clientHeight*.34));const gx=Math.min(radius,cx,bx.width-cx),gy=Math.min(radius,cy,bx.height-cy);
 au.style.opacity=Math.max(aura,k);au.style.background='radial-gradient('+gx+'px '+gy+'px at '+cx+'px '+cy+'px,'+col(.95)+' 0%,'+col(.85)+' 25%,'+col(.62)+' 45%,'+col(.36)+' 62%,'+col(.15)+' 78%,'+col(.04)+' 90%,'+col(0)+' 100%)';
 oLight.color.setRGB(1,.5-.42*k,.18*k);oLight.intensity=Math.max(aura,k)*2;embers.material.color.setRGB(1,.63-.45*k,.19+.2*k);
 hearts.forEach((h,i)=>{const t=still?0:ms,a=i/hearts.length*Math.PI*2+t/6000,out=.4+.6*k,pulse=1+Math.sin(t/260+i)*.07;
