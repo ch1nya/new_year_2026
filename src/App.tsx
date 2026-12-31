@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, BookOpen, Check, Heart, MapPin, RotateCcw, Sparkles, Star, Trophy, Volume2, VolumeX, X } from "./icons";
 import { memories, quiz, finalLetter } from "./content";
 import "./interactions.css";
@@ -33,23 +33,18 @@ export default function App() {
   const [feedback, setFeedback] = useState<"correct" | "wrong" | "">("");
   const [sound, setSound] = useState(false);
   const [achievement, setAchievement] = useState("");
+  const musicRef = useRef<HTMLAudioElement>(null);
   const currentMemory = memories.find(m => m.id === activeMemory);
   const currentQuestion = quiz[questionIndex];
 
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify({ scene, seen, answers, questionIndex } satisfies Save)); }, [scene, seen, answers, questionIndex]);
   useEffect(() => {
-    if (!sound) return;
-    const AudioContextClass = window.AudioContext ?? (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioContextClass) return;
-    const context = new AudioContextClass();
-    const buffer = context.createBuffer(1, context.sampleRate * 2, context.sampleRate);
-    const samples = buffer.getChannelData(0);
-    for (let i = 0; i < samples.length; i++) samples[i] = (Math.random() * 2 - 1) * .22;
-    const source = context.createBufferSource(); source.buffer = buffer; source.loop = true;
-    const filter = context.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 410; filter.Q.value = .4;
-    const gain = context.createGain(); gain.gain.value = .055;
-    source.connect(filter); filter.connect(gain); gain.connect(context.destination); source.start();
-    return () => { source.stop(); void context.close(); };
+    const music = musicRef.current;
+    if (!music) return;
+    if (sound) {
+      music.volume = .38;
+      void music.play().catch(() => setSound(false));
+    } else music.pause();
   }, [sound]);
   useEffect(() => { if (!achievement) return; const timer = window.setTimeout(() => setAchievement(""), 2800); return () => window.clearTimeout(timer); }, [achievement]);
   useEffect(() => { if (!currentMemory && !activePortrait) return; const close = (e: KeyboardEvent) => { if (e.key === "Escape") { setActiveMemory(null); setActivePortrait(null); } }; window.addEventListener("keydown", close); return () => window.removeEventListener("keydown", close); }, [currentMemory, activePortrait]);
@@ -72,6 +67,7 @@ export default function App() {
 
   return <main className="game-shell">
     <div className="starfield" aria-hidden="true"/><div className="horizon" aria-hidden="true"/>
+    <audio ref={musicRef} src="assets/audio/elwynn-forest.mp3" loop preload="none" aria-hidden="true"/>
     <header className="topbar"><a className="brand" href="#top" aria-label="The Chronicle of Two Souls"><span className="crest">✦</span><span>THE CHRONICLE<br/><small>OF TWO SOULS</small></span></a><div className="top-actions"><button className="icon-button" aria-label={sound ? "Turn sound off" : "Turn sound on"} aria-pressed={sound} onClick={() => setSound(v => !v)}>{sound ? <Volume2 size={17}/> : <VolumeX size={17}/>}</button><span className="year-tag">WINTER VEIL · 2027</span></div></header>
     <section className="hero" id="top"><div className="eyebrow"><i/> ALLIANCE · PERSONAL QUEST <i/></div><h1>AZEROTH<br/><em>The Year We Shared</em></h1><p className="tagline">One year. Two heroes. Countless memories. One unfinished quest.</p><div className="progress-wrap"><div className="progress-label"><span>CHRONICLE RESTORED</span><strong>{progress}%</strong></div><div className="progress-track"><div className="progress-fill" style={{ width: `${progress}%` }}/></div></div></section>
     <section className="quest-frame" key={scene}>
