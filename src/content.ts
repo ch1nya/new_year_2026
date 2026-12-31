@@ -45,6 +45,15 @@ export const quiz = [
   { id: "height", question: "How tall is Big Rugga?", options: ["175 cm", "180 cm", "185 cm"], answer: "180 cm" },
   { id: "metro", question: "Which metro station was home to our St. Petersburg adventures?", options: ["Nevsky Prospekt", "Komendantsky Prospekt", "Gorkovskaya"], answer: "Komendantsky Prospekt" },
   { id: "states", question: "Which US states are on Big Rugga's list?", options: ["Texas, Oregon & California", "Florida, Nevada & Maine", "Alaska, Utah & Hawaii"], answer: "Texas, Oregon & California" },
+  { id: "smile", question: "What does Big Rugga think is the most beautiful?", options: ["Your smile", "A passport", "A perfect waist", "A strong chest"], answer: "Your smile" },
+  { id: "shared-food", question: "Which two foods did we share on our food adventures?", options: ["Korean ramen and buuzy", "Sushi and pelmeni", "Pizza and tacos"], answer: "Korean ramen and buuzy" },
+  { id: "cookies", question: "What delicious thing did Lilt bring Big Rugga?", options: ["Homemade cookies", "A birthday cake", "A box of chocolates"], answer: "Homemade cookies" },
+  { id: "feast", question: "What made up our legendary, very authentic feast?", options: ["KFC chicken, watermelon and Kool-Aid", "Burgers, fries and milkshakes", "Ramen, buuzy and cookies"], answer: "KFC chicken, watermelon and Kool-Aid" },
+  { id: "its-fine", question: "What did Big Rugga say when work overwhelmed him?", options: ["IT'S FINE OK", "I'LL FIX IT TOMORROW", "NO MORE QUESTS"], answer: "IT'S FINE OK" },
+  { id: "park-polaroids", question: "Where did we take those beautiful Polaroids?", options: ["In a park", "At the metro station", "By the ramen shop"], answer: "In a park" },
+  { id: "city-walk", question: "Which city did we walk around together?", options: ["Saint Petersburg", "Seattle", "New York"], answer: "Saint Petersburg" },
+  { id: "cozy-evening", question: "What did a cozy evening at home often look like?", options: ["Lying together in bed", "Racing through a dungeon", "Watching a cooking show"], answer: "Lying together in bed" },
+  { id: "inside-jokes", question: "What kind of jokes did we make together?", options: ["Provocative and ridiculous ones", "Only clever riddles", "Strictly no jokes"], answer: "Provocative and ridiculous ones" },
 ] as const;
 
 export const finalLetter = `Lilt,
